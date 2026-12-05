@@ -44,7 +44,7 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "P.H.A.S.E. 1 Academy",
         shortLabel: "P.H.A.S.E. 1",
         description:
-            "Travel-team coverage for one of the most active academy programs touching youth development, international travel basketball, and player progression.",
+            "P.H.A.S.E. 1 Academy offers age-group boys’ travel teams and a girls’ travel pathway. Explore its programme structure and role in Jamaican player development.",
         status: "Active academy program in dataset",
         teamCount: 7,
         levels: ["Academy U15", "Academy U16", "Academy U17", "Academy U18", "Academy U19", "Academy U21", "Girls Travel 13-21"],
@@ -69,7 +69,7 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "National Basketball League",
         shortLabel: "NBL",
         description:
-            "The top men's club competition in Jamaica, including title races, restructuring, sponsors, finals runs, and club-level news.",
+            "Jamaica’s top men’s club competition, with a documented ten-team 2025 field, regular-season seeding and knockout playoffs. Follow club coverage and the league’s restructuring.",
         status: "10-team 2025 field confirmed in dataset",
         teamCount: 10,
         levels: ["NBL"],
@@ -94,7 +94,7 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "Howard McCatty Community League",
         shortLabel: "Community League",
         description:
-            "Community Division One and Howard McCatty league coverage, including grassroots clubs, neighborhood rivalries, and GK One sponsorship context.",
+            "The Howard McCatty Community Basketball League organises South Conference Division One. Meet its community clubs and see how the competition fits into the player pathway.",
         status: "24 confirmed Division 1 teams in dataset",
         teamCount: 24,
         levels: ["Division 1"],
@@ -123,7 +123,7 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "ISSA Under-19",
         shortLabel: "Under-19",
         description:
-            "Urban and rural ISSA under-19 basketball across Jamaica, including schoolboy title races, finals, and standout youth talent.",
+            "Follow Jamaica’s ISSA Under-19 school basketball in the Urban and Rural Areas, with team listings and reporting on the 2026 Urban Area championship series.",
         status: "30 confirmed teams across urban and rural competitions",
         teamCount: 30,
         levels: ["Under-19", "Urban", "Rural"],
@@ -148,7 +148,7 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "ISSA Under-16",
         shortLabel: "Under-16",
         description:
-            "Urban and rural ISSA under-16 basketball with early prospect coverage, school rivalries, and youth development storylines.",
+            "Explore ISSA Under-16 school basketball in Jamaica’s Urban and Rural Areas, including the schools we track, recorded results and the pathway into older school competition.",
         status: "24 confirmed teams across urban and rural competitions",
         teamCount: 24,
         levels: ["Under-16", "Urban", "Rural"],
@@ -173,7 +173,7 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "Under-14",
         shortLabel: "Under-14",
         description:
-            "The youngest publicly verified school competition layer in the dataset, currently strongest on the rural side.",
+            "Explore the documented ISSA Rural Area Under-14 competition, the four schools in our directory and how this age group fits into Jamaican school basketball.",
         status: "4 rural teams publicly confirmed in dataset",
         teamCount: 4,
         levels: ["Under-14"],
@@ -192,13 +192,13 @@ export const LEAGUE_HUBS: LeagueHub[] = [
         label: "Women's Basketball",
         shortLabel: "Women's",
         description:
-            "A dedicated hub for Jamaica senior women's national-team and women's 3x3 coverage, based on the current federation layer in the dataset.",
+            "Follow Jamaican women’s basketball across the senior five-on-five and 3x3 national programmes, alongside reporting on domestic competition and youth development.",
         status: "Senior women's and women's 3x3 programs confirmed",
         teamCount: 2,
         levels: ["Senior Women", "3x3 Women"],
         competitionNames: ["FIBA CBC Women's Championship 2025", "FIBA 3x3 AmeriCup 2025"],
         teams: ["Jamaica Senior Women's National Team", "Jamaica Women's 3x3 National Team"],
-        matchTags: ["Women's Basketball", "Women", "CBC Women's Championship"],
+        matchTags: ["Women's Basketball", "Women", "CBC Women's Championship", "Jamaica Women's National Team"],
         matchCategories: [],
     },
 ];

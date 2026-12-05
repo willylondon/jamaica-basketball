@@ -4,9 +4,13 @@ import { SITE } from "@/lib/utils";
 import PostCard from "@/components/ui/PostCard";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from "@/components/seo/JsonLd";
+
+const description = "In-depth features on Jamaican basketball";
+
 export const metadata: Metadata = {
     title: "Features",
-    description: "In-depth features on Jamaican basketball",
+    description,
     alternates: { canonical: `${SITE.url}/features` },
 };
 
@@ -15,6 +19,8 @@ export default function FeaturesPage() {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+            <CollectionPageJsonLd name="Features — Jamaica Basketball" description={description} url={`${SITE.url}/features`} />
+            <BreadcrumbJsonLd items={[{ name: "Home", url: SITE.url }, { name: "Features", url: `${SITE.url}/features` }]} />
             <Breadcrumbs items={[{ label: "Features" }]} />
             <header className="mb-8">
                 <h1 className="font-display text-3xl md:text-4xl font-extrabold text-text">

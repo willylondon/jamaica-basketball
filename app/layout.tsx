@@ -68,6 +68,8 @@ export default function RootLayout({
           title="Jamaica Basketball RSS Feed"
           href={`${SITE.url}/feed.xml`}
         />
+        {/* The root App Router layout applies this stylesheet to all routes. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
           rel="stylesheet"

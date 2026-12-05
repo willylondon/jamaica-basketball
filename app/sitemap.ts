@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getPublishedPosts, getPostsByCategory, CATEGORIES, TOP_LEVEL_SECTION_SLUGS } from "@/lib/content";
 import { LEAGUE_HUBS } from "@/lib/leagues";
 
+import { ENTITIES, getEntityPath } from "@/lib/entities";
+
 const BASE_URL = "https://jamaicabasketball.online";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -82,5 +84,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
     }));
 
-    return [...staticPages, ...categoryEntries, ...leagueEntries, ...postEntries];
+    const entityEntries: MetadataRoute.Sitemap = ENTITIES.map((entity) => ({
+        url: BASE_URL + getEntityPath(entity),
+    }));
+
+    return [...staticPages, ...categoryEntries, ...leagueEntries, ...entityEntries, ...postEntries];
 }

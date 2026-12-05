@@ -2,6 +2,13 @@
 // This file tells TypeScript where to find Velite's generated content
 
 declare module "@/.velite" {
+    interface TocEntry {
+        title: string;
+        url: string;
+        items: TocEntry[];
+        depth?: number;
+    }
+
     export interface Post {
         title: string;
         slug: string;
@@ -16,6 +23,7 @@ declare module "@/.velite" {
         image: string;
         imageAlt: string;
         imagePosition?: string;
+        imageCredit?: string;
         coverStat?: string;
         coverLabel?: string;
         draft: boolean;
@@ -28,6 +36,7 @@ declare module "@/.velite" {
         ogImage?: string;
         keywords: string[];
         body: string;
+        toc?: TocEntry[];
         metadata: {
             readingTime: number;
             wordCount: number;
