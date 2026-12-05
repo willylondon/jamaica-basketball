@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useMemo, useEffect } from "react";
+import { Suspense, useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import Fuse from "fuse.js";
 import { getPublishedPosts } from "@/lib/content";
@@ -23,13 +23,12 @@ const fuse = new Fuse(allPosts, {
 });
 
 function SearchContent() {
-    const searchParams = useSearchParams();
-    const [query, setQuery] = useState(searchParams.get("q") ?? "");
+    const initialQuery = useSearchParams().get("q") ?? "";
+    return <SearchResults key={initialQuery} initialQuery={initialQuery} />;
+}
 
-    useEffect(() => {
-        const q = searchParams.get("q");
-        if (q) setQuery(q);
-    }, [searchParams]);
+function SearchResults({ initialQuery }: { initialQuery: string }) {
+    const [query, setQuery] = useState(initialQuery);
 
     const results = useMemo(() => {
         if (!query.trim()) return [];

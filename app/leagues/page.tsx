@@ -4,16 +4,21 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { LEAGUE_HUBS, getPostsForLeagueHub } from "@/lib/leagues";
 import { SITE } from "@/lib/utils";
 
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from "@/components/seo/JsonLd";
+
+const description = "Browse Jamaica Basketball coverage hubs for JABA, NBL, community basketball, ISSA age-group competition, women's basketball, and P.H.A.S.E. 1 Academy.";
+
 export const metadata: Metadata = {
     title: "Leagues and Programs",
-    description:
-        "Browse Jamaica Basketball coverage hubs for JABA, NBL, community basketball, ISSA age-group competition, women's basketball, and P.H.A.S.E. 1 Academy.",
+    description,
     alternates: { canonical: `${SITE.url}/leagues` },
 };
 
 export default function LeaguesPage() {
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+            <CollectionPageJsonLd name="Leagues & Programs — Jamaica Basketball" description={description} url={`${SITE.url}/leagues`} />
+            <BreadcrumbJsonLd items={[{ name: "Home", url: SITE.url }, { name: "Leagues & Programs", url: `${SITE.url}/leagues` }]} />
             <Breadcrumbs items={[{ label: "Leagues & Programs" }]} />
 
             <header className="mb-8">

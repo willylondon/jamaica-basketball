@@ -4,9 +4,13 @@ import { SITE } from "@/lib/utils";
 import PostCard from "@/components/ui/PostCard";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from "@/components/seo/JsonLd";
+
+const description = "Analysis and commentary on Jamaican basketball";
+
 export const metadata: Metadata = {
     title: "Opinion",
-    description: "Analysis and commentary on Jamaican basketball",
+    description,
     alternates: { canonical: `${SITE.url}/opinion` },
 };
 
@@ -15,6 +19,8 @@ export default function OpinionPage() {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+            <CollectionPageJsonLd name="Opinion — Jamaica Basketball" description={description} url={`${SITE.url}/opinion`} />
+            <BreadcrumbJsonLd items={[{ name: "Home", url: SITE.url }, { name: "Opinion", url: `${SITE.url}/opinion` }]} />
             <Breadcrumbs items={[{ label: "Opinion" }]} />
             <header className="mb-8">
                 <h1 className="font-display text-3xl md:text-4xl font-extrabold text-text">

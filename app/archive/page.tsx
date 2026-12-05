@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPublishedPosts, getCategoryLabel } from "@/lib/content";
+import { getPublishedPosts } from "@/lib/content";
 import { formatDate, SITE } from "@/lib/utils";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Link from "next/link";

@@ -16,6 +16,14 @@
 - [3x3](https://jamaicabasketball.online/category/3x3): Jamaica FIBA 3x3 circuits and tournaments.
 - [Player Spotlight](https://jamaicabasketball.online/category/player-spotlight): Profiles and game logs for Jamaican pros and prospects (Norman Powell, Kofi Cockburn, Chase Audige, Triston McDonald).
 
+## Players and National Teams
+- [Norman Powell](https://jamaicabasketball.online/players/norman-powell)
+- [Kofi Cockburn](https://jamaicabasketball.online/players/kofi-cockburn)
+- [Chase Audige](https://jamaicabasketball.online/players/chase-audige)
+- [Triston McDonald](https://jamaicabasketball.online/players/triston-mcdonald)
+- [Jamaica Men's National Team](https://jamaicabasketball.online/teams/jamaica-mens-national-team)
+- [Jamaica Women's National Team](https://jamaicabasketball.online/teams/jamaica-womens-national-team)
+
 ## Leagues & Programs Hubs
 - [All Leagues & Programs](https://jamaicabasketball.online/leagues)
 - [JABA](https://jamaicabasketball.online/leagues/jaba): Jamaica Basketball Association governance and national competitions.

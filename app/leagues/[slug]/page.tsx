@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PostCard from "@/components/ui/PostCard";
 import { BreadcrumbJsonLd, SportsLeagueJsonLd } from "@/components/seo/JsonLd";
 import { getLeagueHubBySlug, LEAGUE_HUBS, getPostsForLeagueHub } from "@/lib/leagues";
+import { LEAGUE_EDITORIAL } from "@/lib/league-editorial";
 import { SITE } from "@/lib/utils";
 
 interface PageProps {
@@ -33,6 +34,7 @@ export default async function LeagueHubPage({ params }: PageProps) {
     if (!hub) notFound();
 
     const posts = getPostsForLeagueHub(hub);
+    const editorial = LEAGUE_EDITORIAL[hub.slug];
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
@@ -62,6 +64,22 @@ export default async function LeagueHubPage({ params }: PageProps) {
                     {hub.description}
                 </p>
             </header>
+
+            {editorial && (
+                <div className="mb-10 max-w-3xl space-y-6">
+                    {([
+                        ["Competition overview", editorial.overview],
+                        ["Format", editorial.format],
+                        ["History", editorial.history],
+                    ] as const).map(([heading, text]) => (
+                        <section key={heading}>
+                            <h2 className="font-display text-xl font-bold text-text">{heading}</h2>
+                            <p className="mt-2 leading-relaxed text-text-muted">{text}</p>
+                        </section>
+                    ))}
+                    <Link href={editorial.source.href} className="text-accent underline">{editorial.source.label}</Link>
+                </div>
+            )}
 
             <section className="mb-10 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
                 <div className="rounded-2xl border border-border bg-surface p-6">

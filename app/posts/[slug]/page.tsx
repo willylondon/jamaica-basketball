@@ -53,14 +53,11 @@ export default async function PostPage({ params }: PageProps) {
     const relatedPosts = getRelatedPosts(post, 3);
     const categoryLabel = getCategoryLabel(post.category);
     const categoryHref = getCategoryHref(post.category);
-    const readingTime = (post.metadata as any)?.readingTime;
-    const imageCredit = (post as any).imageCredit as string | undefined;
-    const toc = (post as any).toc || [];
-    const headings = toc.filter((t: any) => t.depth >= 2 && t.depth <= 3).map((t: any) => ({
-      id: t.url.replace("#", ""),
-      text: t.title,
-      level: t.depth,
-    }));
+    const readingTime = post.metadata?.readingTime;
+    const imageCredit = post.imageCredit;
+    const headings = (post.toc ?? [])
+        .filter(({ depth }) => depth === 2 || depth === 3)
+        .map(({ title, url, depth }) => ({ href: url, text: title, level: depth }));
     const showToc = headings.length >= 3;
 
     return (
@@ -131,8 +128,8 @@ export default async function PostPage({ params }: PageProps) {
                     <nav className="mb-10 rounded-md bg-surface p-5" aria-label="Table of contents">
                         <h2 className="kicker mb-3 text-accent">In this article</h2>
                         <ul className="space-y-1.5">
-                            {headings.map((h: any) => (
-                                <li key={h.id} className={h.level === 3 ? "ml-4" : ""}><a href={`#${h.id}`} className="text-sm text-text-muted transition-colors hover:text-accent">{h.text}</a></li>
+                            {headings.map((h) => (
+                                <li key={h.href} className={h.level === 3 ? "ml-4" : ""}><a href={h.href} className="text-sm text-text-muted transition-colors hover:text-accent">{h.text}</a></li>
                             ))}
                         </ul>
                     </nav>
