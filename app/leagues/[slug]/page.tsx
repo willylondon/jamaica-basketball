@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PostCard from "@/components/ui/PostCard";
+import { BreadcrumbJsonLd, SportsLeagueJsonLd } from "@/components/seo/JsonLd";
 import { getLeagueHubBySlug, LEAGUE_HUBS, getPostsForLeagueHub } from "@/lib/leagues";
 import { SITE } from "@/lib/utils";
 
@@ -35,6 +36,19 @@ export default async function LeagueHubPage({ params }: PageProps) {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+            <SportsLeagueJsonLd
+                name={hub.label}
+                description={hub.description}
+                url={`${SITE.url}/leagues/${hub.slug}`}
+                teams={hub.teams}
+            />
+            <BreadcrumbJsonLd
+                items={[
+                    { name: "Home", url: SITE.url },
+                    { name: "Leagues & Programs", url: `${SITE.url}/leagues` },
+                    { name: hub.label, url: `${SITE.url}/leagues/${hub.slug}` },
+                ]}
+            />
             <Breadcrumbs items={[{ label: "Leagues & Programs", href: "/leagues" }, { label: hub.label }]} />
 
             <header className="mb-8">

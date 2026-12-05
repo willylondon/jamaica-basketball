@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCategoryLabel } from "@/lib/content";
+import { getCategoryLabel, getCategoryHref } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 interface CategoryBadgeProps {
@@ -20,7 +20,7 @@ export default function CategoryBadge({
 
     if (linked) {
         return (
-            <Link href={`/category/${category}`} className={classes}>
+            <Link href={getCategoryHref(category)} className={classes}>
                 {getCategoryLabel(category)}
             </Link>
         );

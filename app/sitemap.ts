@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPublishedPosts, CATEGORIES } from "@/lib/content";
+import { getPublishedPosts, getPostsByCategory, CATEGORIES, TOP_LEVEL_SECTION_SLUGS } from "@/lib/content";
 import { LEAGUE_HUBS } from "@/lib/leagues";
 
 const BASE_URL = "https://jamaicabasketball.online";
@@ -14,7 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
     }));
 
-    const categoryEntries: MetadataRoute.Sitemap = CATEGORIES.map((cat) => ({
+    // Exclude top-level sections (/news, /opinion, /features) and empty category stubs
+    const categoryEntries: MetadataRoute.Sitemap = CATEGORIES.filter(
+        (cat) => !TOP_LEVEL_SECTION_SLUGS.has(cat.slug) && getPostsByCategory(cat.slug).length > 0
+    ).map((cat) => ({
         url: `${BASE_URL}/category/${cat.slug}`,
         lastModified: new Date(),
         changeFrequency: "daily",
@@ -57,18 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: new Date(),
             changeFrequency: "weekly",
             priority: 0.7,
-        },
-        {
-            url: `${BASE_URL}/search`,
-            lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 0.3,
-        },
-        {
-            url: `${BASE_URL}/privacy`,
-            lastModified: new Date(),
-            changeFrequency: "yearly",
-            priority: 0.2,
         },
         {
             url: `${BASE_URL}/about`,

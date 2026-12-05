@@ -1,26 +1,29 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPostsByCategory, getCategoryBySlug, CATEGORIES } from "@/lib/content";
+import { getPostsByCategory, getCategoryBySlug, CATEGORIES, TOP_LEVEL_SECTION_SLUGS } from "@/lib/content";
 import { SITE } from "@/lib/utils";
 import PostCard from "@/components/ui/PostCard";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from "@/components/seo/JsonLd";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-    return CATEGORIES.map((c) => ({ slug: c.slug }));
+    return CATEGORIES.filter((c) => !TOP_LEVEL_SECTION_SLUGS.has(c.slug)).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
     const cat = getCategoryBySlug(slug);
     if (!cat) return {};
+    const posts = getPostsByCategory(slug);
 
     return {
         title: cat.label,
         description: cat.description,
+        ...(posts.length === 0 ? { robots: { index: false, follow: true } } : {}),
         openGraph: {
             title: `${cat.label} — Jamaica Basketball`,
             description: cat.description,
@@ -41,6 +44,17 @@ export default async function CategoryPage({ params }: PageProps) {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+            <CollectionPageJsonLd
+                name={`${category.label} — Jamaica Basketball`}
+                description={category.description}
+                url={`${SITE.url}/category/${category.slug}`}
+            />
+            <BreadcrumbJsonLd
+                items={[
+                    { name: "Home", url: SITE.url },
+                    { name: category.label, url: `${SITE.url}/category/${category.slug}` },
+                ]}
+            />
             <Breadcrumbs items={[{ label: category.label }]} />
 
             <header className="mb-8">

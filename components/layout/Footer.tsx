@@ -30,7 +30,7 @@ export default function Footer() {
                     </div>
 
                     <nav aria-label="Coverage" className="flex flex-col gap-2.5 text-sm">
-                        <h2 className="mb-1 font-body text-sm font-bold text-white">Coverage</h2>
+                        <p className="mb-1 font-body text-sm font-bold text-white">Coverage</p>
                         {coverage.map((c) => (
                             <Link key={c.slug} href={c.slug === "news" ? "/news" : `/category/${c.slug}`} className={linkCls}>
                                 {c.label}
@@ -40,7 +40,7 @@ export default function Footer() {
                     </nav>
 
                     <nav aria-label="About" className="flex flex-col gap-2.5 text-sm">
-                        <h2 className="mb-1 font-body text-sm font-bold text-white">About</h2>
+                        <p className="mb-1 font-body text-sm font-bold text-white">About</p>
                         <Link href="/about" className={linkCls}>About us</Link>
                         <Link href="/features" className={linkCls}>Features</Link>
                         <Link href="/opinion" className={linkCls}>Opinion</Link>
@@ -50,7 +50,7 @@ export default function Footer() {
                     </nav>
 
                     <nav aria-label="Follow" className="flex flex-col gap-2.5 text-sm">
-                        <h2 className="mb-1 font-body text-sm font-bold text-white">Follow</h2>
+                        <p className="mb-1 font-body text-sm font-bold text-white">Follow</p>
                         {followLinks.map((s) => (
                             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
                                 {s.label}
@@ -60,7 +60,7 @@ export default function Footer() {
                     </nav>
 
                     <div className="flex flex-col gap-3">
-                        <h2 className="font-body text-sm font-bold text-white">The briefing</h2>
+                        <p className="font-body text-sm font-bold text-white">The briefing</p>
                         <p className="text-sm leading-relaxed text-ink-muted">Jamaica basketball stories, straight to your inbox.</p>
                         <NewsletterSignup />
                     </div>

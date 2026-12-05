@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPostBySlug, getPublishedPosts, getRelatedPosts, getCategoryLabel, getAuthorBySlug, getAuthorName } from "@/lib/content";
+import { getPostBySlug, getPublishedPosts, getRelatedPosts, getCategoryLabel, getCategoryHref, getAuthorBySlug, getAuthorName } from "@/lib/content";
 import { formatDate, SITE } from "@/lib/utils";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import CategoryBadge from "@/components/ui/CategoryBadge";
@@ -52,6 +52,7 @@ export default async function PostPage({ params }: PageProps) {
     const author = getAuthorBySlug(post.author);
     const relatedPosts = getRelatedPosts(post, 3);
     const categoryLabel = getCategoryLabel(post.category);
+    const categoryHref = getCategoryHref(post.category);
     const readingTime = (post.metadata as any)?.readingTime;
     const imageCredit = (post as any).imageCredit as string | undefined;
     const toc = (post as any).toc || [];
@@ -73,16 +74,18 @@ export default async function PostPage({ params }: PageProps) {
                 datePublished={post.date}
                 dateModified={post.updated}
                 author={author?.name ?? post.author}
+                section={categoryLabel}
+                tags={post.tags}
             />
             <BreadcrumbJsonLd
                 items={[
                     { name: "Home", url: SITE.url },
-                    { name: categoryLabel, url: `${SITE.url}/category/${post.category}` },
+                    { name: categoryLabel, url: `${SITE.url}${categoryHref}` },
                     { name: post.title, url: `${SITE.url}/posts/${post.slug}` },
                 ]}
             />
             <article className="mx-auto max-w-4xl px-4 py-8 lg:px-8" data-newsroom-syndication={post.syndicate ? post.slug : undefined}>
-                <Breadcrumbs items={[{ label: categoryLabel, href: `/category/${post.category}` }, { label: post.title }]} />
+                <Breadcrumbs items={[{ label: categoryLabel, href: categoryHref }, { label: post.title }]} />
                 <header className="mb-8">
                     <CategoryBadge category={post.category} size="md" />
                     <h1 className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[0.98] text-text">{post.title}</h1>

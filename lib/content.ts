@@ -57,6 +57,13 @@ export const CATEGORIES = [
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
 
+export const TOP_LEVEL_SECTION_SLUGS = new Set<string>(["news", "opinion", "features"]);
+
+/** Return canonical path for a category (top-level for news/opinion/features). */
+export function getCategoryHref(slug: string): string {
+    return TOP_LEVEL_SECTION_SLUGS.has(slug) ? `/${slug}` : `/category/${slug}`;
+}
+
 export function getCategoryBySlug(slug: string) {
     return CATEGORIES.find((c) => c.slug === slug);
 }

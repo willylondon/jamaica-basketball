@@ -29,6 +29,31 @@ const baseHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.jamaicabasketball.online" }],
+        destination: "https://jamaicabasketball.online/:path*",
+        permanent: true,
+      },
+      {
+        source: "/category/news",
+        destination: "/news",
+        permanent: true,
+      },
+      {
+        source: "/category/opinion",
+        destination: "/opinion",
+        permanent: true,
+      },
+      {
+        source: "/category/features",
+        destination: "/features",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: baseHeaders },

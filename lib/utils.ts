@@ -53,7 +53,7 @@ export const SITE = {
     contactEmail: "hello@jamaicabasketball.online",
     socials: {
         telegram: "https://t.me/+UOjuzdEKPl1hYmMx",
-        instagram: "https://www.instagram.com/jamaicabasketball?igsh=c2x5MGdmbXYxNjFk",
+        instagram: "https://www.instagram.com/jamaicabasketball",
         tiktok: "https://www.tiktok.com/@jamaicabasketball",
         youtube: "",
         x: "",

@@ -1,0 +1,36 @@
+# Jamaica Basketball — Independent News, Scores & League Coverage
+
+> Jamaica Basketball (https://jamaicabasketball.online) is an independent digital publication covering basketball across Jamaica—from senior and youth national teams in FIBA competition to ISSA schoolboy and schoolgirl leagues, the National Basketball League (NBL), JABA competitions, FIBA 3x3, and Jamaican players in the NBA, NCAA, and overseas leagues.
+
+## Core Editorial Sections
+- [News](https://jamaicabasketball.online/news): Breaking news, game recaps, roster updates, and FIBA qualifier reports.
+- [Features](https://jamaicabasketball.online/features): Long-form profiles, player pathways, and Jamaican basketball culture.
+- [Opinion](https://jamaicabasketball.online/opinion): Analysis and commentary on Jamaican basketball governance, commercialization, and tactics.
+- [Archive](https://jamaicabasketball.online/archive): Complete chronological archive of published stories.
+- [RSS Feed](https://jamaicabasketball.online/feed.xml): Full RSS feed of published coverage.
+
+## Coverage Beats
+- [National Team](https://jamaicabasketball.online/category/national-team): Jamaica Men's and Women's National Basketball Teams, FIBA AmeriCup, and FIBA World Cup Qualifiers.
+- [High School](https://jamaicabasketball.online/category/high-school): ISSA Urban and Rural schoolboy and schoolgirl competitions.
+- [Club Basketball](https://jamaicabasketball.online/category/club-basketball): JABA domestic club leagues, NBL, and Business House basketball.
+- [3x3](https://jamaicabasketball.online/category/3x3): Jamaica FIBA 3x3 circuits and tournaments.
+- [Player Spotlight](https://jamaicabasketball.online/category/player-spotlight): Profiles and game logs for Jamaican pros and prospects (Norman Powell, Kofi Cockburn, Chase Audige, Triston McDonald).
+
+## Leagues & Programs Hubs
+- [All Leagues & Programs](https://jamaicabasketball.online/leagues)
+- [JABA](https://jamaicabasketball.online/leagues/jaba): Jamaica Basketball Association governance and national competitions.
+- [NBL](https://jamaicabasketball.online/leagues/nbl): National Basketball League domestic club competition.
+- [ISSA Under-19](https://jamaicabasketball.online/leagues/under-19): High school U19 championship coverage.
+- [ISSA Under-16](https://jamaicabasketball.online/leagues/under-16): High school U16 championship coverage.
+- [ISSA Under-14](https://jamaicabasketball.online/leagues/under-14): High school U14 championship coverage.
+- [Women's Basketball](https://jamaicabasketball.online/leagues/womens-basketball): Women's national and domestic competitions in Jamaica.
+- [Community Basketball](https://jamaicabasketball.online/leagues/community-basketball): Community leagues including the Howard McCatty Community League.
+- [Phase 1 Academy](https://jamaicabasketball.online/leagues/phase-1-academy): Player development pathway in Jamaica.
+
+## Citation & Editorial Standards
+- **Publisher:** Jamaica Basketball (`NewsMediaOrganization`)
+- **Verification:** Results, quotes, and figures are verified against FIBA, JABA, ISSA, or named reporting.
+- **Instagram:** https://www.instagram.com/jamaicabasketball
+- **TikTok:** https://www.tiktok.com/@jamaicabasketball
+- **Editorial Contact:** hello@jamaicabasketball.online
+- **Partnerships:** partner@jamaicabasketball.online

@@ -12,7 +12,9 @@ import { scoreboard } from "@/lib/scoreboard";
 import { SITE } from "@/lib/utils";
 
 export const metadata: Metadata = {
-    title: "News, Scores and Features in Jamaica",
+    title: {
+        absolute: "Jamaica Basketball — News, Scores, Leagues & Features",
+    },
     description:
         "Jamaica Basketball covers national team news, school basketball, 3x3, club competition, player features, and basketball culture across Jamaica.",
     alternates: {
@@ -40,6 +42,7 @@ export default function HomePage() {
     return (
         <>
             <div className="mx-auto max-w-7xl px-4 pt-8 lg:px-8">
+                <h1 className="sr-only">Jamaica Basketball — News, Scores, Leagues and Features</h1>
                 {/* Lead story, next game and top stories */}
                 <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
                     {heroPost && <PostCardFeatured post={heroPost} />}
